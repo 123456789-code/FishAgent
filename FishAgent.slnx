@@ -1,0 +1,5 @@
+<Solution>
+	<Project Path="FishAgent.csproj" />
+	<Project Path="Verification/Verification.csproj" />
+	<Project Path="Tray/FishTray.csproj" />
+</Solution>

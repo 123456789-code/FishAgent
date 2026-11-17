@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>御坂澪 · 本机工作台</title>
+<style>
+:root{color-scheme:light;--ink:#1b3137;--muted:#52676d;--line:#cfdcda;--paper:#fff;--sea:#00695f}*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:var(--ink);font:15px/1.55 "Microsoft YaHei",sans-serif}button,textarea{font:inherit}button{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:7px 13px;cursor:pointer;color:inherit}button:hover{border-color:var(--sea)}button:disabled{opacity:.5;cursor:default}header{display:flex;align-items:center;justify-content:space-between;padding:13px max(4vw,20px);background:#173b3d;color:white}h1{font:600 24px/1.45 Georgia,serif;margin:0}header span{font-size:13px}main{max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);gap:18px;padding:20px 3vw}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px;color:#314f50}.chat{height:calc(100dvh - 108px);display:flex;flex-direction:column}#thread{flex:1;min-height:150px;overflow:auto;scrollbar-gutter:stable;border-top:1px solid var(--line);padding:14px 4px}article{width:fit-content;max-width:89%;margin:0 0 16px}article.mine{margin-left:auto}article small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.mine small{text-align:right}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;background:#f0f4f3;padding:10px 13px;line-height:1.65}.mine .bubble{background:#dbefe8}.bubble img{display:block;max-width:min(100%,340px);max-height:240px;object-fit:contain;border-radius:6px;margin:4px 0}.composer{padding:10px;border:1px solid #99b5af;border-radius:12px}.composer:focus-within,.drag{outline:2px solid #72a99a}textarea{resize:vertical;width:100%;border:0;outline:none;min-height:60px;color:inherit}#send{background:var(--sea);color:white;border-color:transparent}#previews,.bar,.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar #send{margin-left:auto}#hint,#controlMsg,small{color:var(--muted);font-size:12px}#previews figure{margin:0;position:relative}#previews img{width:64px;height:56px;object-fit:cover;border-radius:6px}#previews button{position:absolute;top:-4px;right:-3px;padding:0 5px;border-radius:50%}aside{max-height:calc(100dvh - 108px);overflow:auto}.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{background:#f3f6f4;border-radius:9px;padding:10px;min-width:0}.card b{display:block;font-size:16px}.card small{display:block}.block,details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0}.row span:first-child{color:var(--muted)}.row strong{font-weight:500;text-align:right}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{background:#e9f1ed;padding:2px 8px;border-radius:6px;font-size:12px}.off{color:#726c64;background:#f1eeeb}.review{font-size:13px;padding:6px 0;border-bottom:1px solid #edf1ef}.review small{display:block}.mobile-nav{display:none}
+@media(max-width:800px){main{display:block;padding:10px}.mobile-nav{display:flex;gap:8px;margin-bottom:8px}.chat,aside{height:auto;max-height:none}.chat{height:calc(100dvh - 129px)}aside{display:none}main.monitor aside{display:block}main.monitor .chat{display:none}.panel{padding:12px}.bar #hint{max-width:45%}}
+
+[hidden]{display:none!important}body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#f5f6f3}
+main,main.monitor{display:grid;grid-template-columns:180px minmax(0,1fr);max-width:1320px;margin:auto;gap:24px}
+.mobile-nav{display:flex;flex-direction:column;align-items:stretch;gap:6px}.mobile-nav button{text-align:left;border:0;background:transparent;padding:12px}
+.mobile-nav button[aria-current=true]{background:#dbeae2;color:#174b3b;font-weight:650}
+main aside{display:none}main.monitor aside{display:block}main.monitor .chat{display:none}
+.panel{border-radius:10px}.bubble{white-space:normal}.bubble p{margin:.25em 0;white-space:pre-wrap}.bubble pre{background:#203338;color:#fff;padding:12px;white-space:pre-wrap;font-family:monospace}.bubble blockquote{border-left:3px solid #829c90;margin:4px;padding-left:10px}
+#login{max-width:350px;margin:14vh auto;background:white;padding:30px;border:1px solid var(--line);border-radius:12px}
+input:not([type=file]),select{border:1px solid var(--line);border-radius:6px;font:inherit;padding:8px;max-width:100%}#login input{display:block;width:100%;margin:6px 0 15px}#login button{background:#19574e;color:white}
+@media(max-width:720px){main,main.monitor{grid-template-columns:1fr;gap:8px}.mobile-nav{flex-direction:row;align-items:center;flex-wrap:wrap}.chat{height:calc(100dvh - 150px)}}
+#quota{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:10px}#quota input{display:block;width:7em}#toggleWake{margin-top:8px}#logLines{max-height:22em;overflow:auto;background:#17272a;color:#e5efea;padding:12px;font:13px/1.5 monospace}
+.bubble .display-math{overflow-x:auto;padding:.4em 0}.bubble math{font-family:math}.bubble table{border-collapse:collapse;display:block;overflow-x:auto}.bubble th,.bubble td{border:1px solid var(--line);padding:.25em .6em}.bubble pre{overflow-x:auto;white-space:pre}.bubble p{white-space:normal}
+</style>
+<header><h1>御坂澪</h1><span id="connection" role="status">正在连接宿主</span></header>
+<form id="login" hidden><h2>登录工作台</h2><label>账号<input id="account" autocomplete="username" required></label><label>密码<input id="password" type="password" autocomplete="current-password" required></label><button>登录</button><p id="loginError" role="status"></p></form>
+<main hidden><nav class="mobile-nav"><button aria-current="true" id="toChat">对话</button><button id="toStatus">运行面板</button><button id="logout">切换账号</button></nav>
+<section class="panel chat"><h2>本机对话</h2><div id="thread"></div><form class="composer">
+<div id="previews"></div><textarea aria-label="给澪的消息" maxlength="12000" placeholder="给澪写消息，也可以拖入文件…"></textarea>
+<div class="bar"><input type="file" multiple hidden id="picker"><button type="button" id="attach">＋ 文件</button><span id="hint" role="status">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled>发送</button></div></form></section>
+<aside class="panel"><h2>运行面板</h2><div id="cards" class="cards"></div><div class="block"><h3>消息队列</h3><div id="phases"></div></div>
+<section class="block"><h3>今日模型用量</h3><div id="usage"></div>
+<form id="quota" hidden><label>4 级每人 <input name="level4PerPerson" type="number" min="0" max="1000000" required></label>
+<label>5 级每人 <input name="level5PerPerson" type="number" min="0" max="1000000" required></label>
+<label>每日共享总额 <input name="level5Total" type="number" min="0" max="1000000" required></label>
+<button>保存额度</button> <small id="quotaMsg" role="status"></small></form>
+<form id="accountQuota" hidden><h3>单个账号额度</h3>
+<label>账号 <select id="quotaAccount"></select></label>
+<label>每日个人上限 <select id="quotaMode"><option value="default">按等级默认</option><option value="limited">指定次数</option><option value="unlimited">不限次</option></select></label>
+<input id="dailyCalls" aria-label="每日次数" type="number" min="0" max="1000000" hidden disabled required>
+<label>计入共享总额 <select id="shareMode"><option value="default">按等级默认</option><option value="yes">参与</option><option value="no">不参与</option></select></label>
+<button>保存账号额度</button><p id="accountQuotaMsg" role="status"></p></form></section>
+<section class="block"><h3>插件与提醒</h3><div id="plugins" class="chips"></div><button id="toggleWake" hidden></button> <small id="wakeMsg" role="status"></small></section>
+<details open><summary id="outbox">待投递</summary><div id="items"></div></details>
+<details open><summary>最近投递记录</summary><div id="deliveries"></div></details>
+<details><summary>最近的待处理记录</summary><div id="events"></div></details>
+<details id="logs" hidden><summary>内部日志</summary><label>日志来源 <select id="logSource"><option value="tray">托盘宿主</option><option value="stderr">宿主错误日志</option><option value="stdout">宿主输出日志</option></select></label>
+<button id="reloadLog">刷新</button><small id="logInfo"></small><pre id="logLines"></pre></details>
+<div class="block"><h3>运行控制</h3><div class="controls"><button id="kernel" disabled>重启模型内核</button><button id="host" disabled>重启宿主</button></div><span id="controlMsg" role="status"></span></div><div class="block"><h3>组件与存储</h3><div id="components"></div></div>
+<form id="options" class="block" hidden><h3>插件、活动时段与端口</h3><div id="fields"></div><button>保存启动设置</button> <small id="optionsMsg">重启宿主后生效</small></form>
+<section id="settings" class="block" hidden><div id="grants"></div><h3>Web 账号</h3>
+<form id="grant"><input id="identity" aria-label="账号名" placeholder="账号名，支持中文" title="1–32 个字符，可用汉字、字母、数字、下划线或短横线" required> <select id="level" aria-label="权限等级"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select> <input id="secret" type="password" required minlength="10" placeholder="新密码，至少 10 字符"> <button>保存账号</button><p id="saved"></p></form>
+<h3>绑定 QQ</h3><form id="binding"><label>所属账号 <select id="boundUser"></select></label> <select id="bindingKind" aria-label="绑定类型"><option value="personal">个人 QQ</option><option value="group">QQ群</option></select> <input id="boundQq" inputmode="numeric" pattern="[1-9][0-9]*" aria-label="QQ 号" placeholder="QQ 号，留空解除绑定"> <button>保存绑定</button> <small id="bindMsg" role="status"></small></form></section></aside></main>
+<script src="/assets/vendor/markdown-it/markdown-it.min.js"></script>
+<script src="/assets/vendor/katex/katex.min.js"></script>
+<script src="/assets/markdown.js"></script>
+<script>
+// 按选择器查找页面元素。
+const $=s=>document.querySelector(s), form=$('.composer'), input=$('textarea');
+const labels={paused:'已保存，等待续做',queued:'排队中',processing:'处理中',ready:'待投递',sending:'投递中',done:'已完成',outbox:'等待重试',review:'处理待核对',review_delivery:'投递待核对',review_interrupted:'中断待核对'};
+// 将时间和处理阶段转换为界面显示文字。
+const time=t=>new Date(t).toLocaleTimeString('zh-CN'), label=p=>labels[p]||p;
+// 创建带可选文字和样式类的元素。
+function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
+// 创建显示名称和值的状态行。
+function row(name,value){const n=el('div',null,'row');n.append(el('span',name),el('strong',value));return n}
+let user=null;
+let connected=false,sending=false,controlling=false,pending=null,last='',files=[],attachmentError='';
+// 根据连接、提交和控制请求的状态更新按钮。
+function buttons(){ $('#send').disabled=!connected||sending||!!attachmentError;$('#attach').disabled=sending;input.readOnly=sending;$('#host').disabled=$('#kernel').disabled=!connected||controlling;}
+// 向本机 API 发起带超时的请求。
+async function api(path,opts={},ms=12000){const r=await fetch('/api/'+path,{...opts,credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(ms)});if(!r.ok){
+ if(path==='settings/account' && r.status===400){const message=await r.json().catch(()=>null);if(typeof message==='string')throw Error(message)}
+ throw Error(r.status);
+}return r}
+// 绘制待发送图片的预览和移除按钮。
+function images(){
+ const tray=$('#previews');tray.replaceChildren();
+ for(const [i,f] of files.entries()){
+  const btn=el('button',f.file.name+' · '+f.file.size+' 字节 ×');btn.type='button';btn.disabled=sending;
+  btn.onclick=()=>{files.splice(i,1);pending=null;images()};tray.append(btn);
+ }
+ if(attachmentError){const clear=el('button','放弃本次选择');clear.type='button';clear.onclick=()=>{attachmentError='';images();buttons()};tray.append(el('span',attachmentError),clear)}
+}
+function add(list){if(sending)return;const incoming=Array.from(list);if(!incoming.length)return;
+ const chosen=[...files.map(x=>x.file),...incoming];
+ attachmentError=chosen.some(f=>!f.size)?'所选文件为空，请重新选择':chosen.length>4||chosen.reduce((n,f)=>n+f.size,0)>8388608?'每条最多 4 个文件，合计 8 MiB。请重新选择':'';
+ if(!attachmentError){files.push(...incoming.map(file=>({file})));pending=null}
+ images();buttons();
+}
+$('#attach').onclick=()=>$('#picker').click();$('#picker').onchange=e=>{add(e.target.files);e.target.value=''};
+input.onpaste=e=>{if(e.clipboardData.files.length){e.preventDefault();add(e.clipboardData.files)}};
+form.ondragover=e=>{e.preventDefault();form.classList.add('drag')};form.ondragleave=()=>form.classList.remove('drag');form.ondrop=e=>{e.preventDefault();form.classList.remove('drag');add(e.dataTransfer.files)};
+// 读取文件并编码为消息接口接收的图片数据。
+function part(file){return new Promise((ok,fail)=>{const r=new FileReader();r.onerror=fail;r.onload=()=>ok({name:file.name,size:file.size,bytes:r.result.split(',')[1]});r.readAsDataURL(file)})}
+const chatMarkdown=createChatMarkdown(window.markdownit,window.katex);
+// 仅解析禁用原始 HTML 的渲染器输出，正文与历史回复共用此入口。
+function markdown(text){
+ const template=document.createElement('template');
+ template.innerHTML=chatMarkdown.render(String(text??''));
+ return template.content;
+}
+// 对话记录变化时刷新消息列表和发件箱。
+function render(h){const signature=JSON.stringify(h);if(signature===last)return;last=signature;const thread=$('#thread'),bottom=thread.scrollHeight-thread.clientHeight-thread.scrollTop<72,fragment=document.createDocumentFragment();
+ // 为一条消息生成包含时间、文字和图片的聊天气泡。
+ function message(who,t,body,mine,pics=[]){const n=el('article',null,mine?'mine':''),b=el('div',null,'bubble');b.append(markdown(body));n.append(el('small',who+' · '+time(t)),b);for(const p of pics){const a=el('a'),img=el('img');a.href='/api/images/'+p.key;a.target='_blank';a.rel='noopener';img.src=a.href;img.alt=p.name;img.loading='lazy';a.append(img);b.append(a)}fragment.append(n)}
+ const timeline=[];
+ for(const m of h.turns){
+  if(m.text!=null)timeline.push(['你',m.time,[m.text,...(m.files||[]).map(f=>'附件：'+f.name+(f.size!=null?' · '+f.size+' 字节':''))].join('\n'),true,m.images||[]]);
+  if(m.progress)timeline.push(['工作进度',m.progress.time,m.progress.text,false]);
+  for(const o of m.outputs||[])timeline.push(['澪',o.time,o.text,false]);
+  const reason={waiting:'等待补充',blocked:'遇到阻碍'}[m.finish];
+  if(m.reply||m.error||reason||(!m.outputs?.length && m.phase!=='done'))timeline.push(['澪 · '+label(m.phase),m.outputs?.at(-1)?.time||m.time,m.reply||m.error||reason||label(m.phase),false]);
+ }
+ for(const args of timeline.sort((a,b)=>Date.parse(a[1])-Date.parse(b[1])))message(...args);
+ if(!h.turns.length)fragment.append(el('p','这里会显示你与澪的本机对话。'));thread.replaceChildren(fragment);if(bottom)thread.scrollTop=thread.scrollHeight;
+ $('#outbox').textContent='待投递 · '+h.pending.length;$('#items').replaceChildren(...h.pending.map(p=>{const n=el('div');n.append(el('small',p.channel+' · '+label(p.phase)),el('pre',p.text));if(p.retry)n.append(el('small','下次重试 '+new Date(p.retry).toLocaleString()));return n}));if(!h.pending.length)$('#items').append(el('small','当前没有等待发送或需要核对的回复。'));}
+// 更新宿主、队列、额度和插件状态面板。
+function panel(s){function card(name,value,detail){const n=el('div',null,'card');n.append(el('small',name),el('b',value),el('small',detail));return n}
+ $('#cards').replaceChildren(card('FishAgent 宿主',s.host,'PID '+s.pid),card('DSH 内核',s.kernel?'已启动':'未运行',s.stage),card('QQ 通道',s.qq,'NapCat'),card('运行时长',Math.max(0,Math.floor((Date.now()-Date.parse(s.started))/60000))+' 分钟','启动于 '+time(s.started)));
+ const c=s.components||{};$('#components').replaceChildren(row('.NET',s.dotnet),row('宿主工作集',s.memoryMiB+' MiB'),row('输入通道',(c.inputs||[]).join('、')),row('输出通道',(c.outputs||[]).join('、')),row('工具服务',(c.tools||[]).join('、')),row('文件领地',c.territory?'可用':'未挂载'),...(c.databases||[]).map(d=>row(d.name,d.exists?d.bytes+' 字节':'尚未创建')));
+ const p=s.phases;$('#phases').replaceChildren(row('排队 / 处理中',(p.queued||0)+' / '+(p.processing||0)),row('待投递 / 投递中',(p.ready||0)+' / '+(p.sending||0)),row('等待重试 / 待核对',(p.outbox||0)+' / '+Object.entries(p).reduce((n,[k,v])=>n+(k.startsWith('review')?v:0),0)),row('等待续做',p.paused||0),row('当前工作',s.turn_budget?.active?s.turn_budget.steps_used+' 步 · '+s.turn_budget.model_calls+' 次模型调用':'空闲'),row('本轮每日可用调用',s.turn_budget?.active?(s.turn_budget.daily_remaining_calls??'不限次'):'—'),row('最后投递',s.last_sent_at?time(s.last_sent_at):'尚无回执'),row('最近错误',s.last_error?.text||'暂无'),row('最近内核活动',s.stage+' · '+time(s.since)));
+ $('#usage').replaceChildren(row('总调用',s.usage.count+' 次'),row('共享总额',s.usage.level5+' / '+s.usage.level5Total),row('权限 4 · 每人每天',s.usage.level4PerPerson+' 次'),row('权限 5 · 每人每天',s.usage.level5PerPerson+' 次'),row('权限 0–3 默认','不限次'));
+ const form=$('#quota');if(!form.dataset.editing)for(const input of form.querySelectorAll('input'))input.value=s.usage[input.name];
+ const wake=$('#toggleWake');wake.dataset.enabled=String(s.plugins['定时提醒']);wake.textContent=s.plugins['定时提醒']?'暂停定时提醒':'恢复定时提醒';
+ $('#deliveries').replaceChildren(...s.deliveries.map(d=>row(new Date(d.time).toLocaleString()+' · '+d.channel,d.phase==='delivered'||d.phase==='done'?'已送达':label(d.phase))));
+ if(!s.deliveries.length)$('#deliveries').append(el('small','还没有 QQ 投递记录。本机和网页回执可在聊天记录中查看。'));
+ $('#plugins').replaceChildren(...Object.entries(s.plugins).map(([k,v])=>el('span',k+' '+(v?'开':'关'),'chip'+(v?'':' off'))),el('span','待触发提醒 '+s.wakeups,'chip'));
+ $('#events').replaceChildren(...s.recent.map(r=>{const n=el('div',r.module+' · '+label(r.phase),'review');n.append(el('small',time(r.time)+(r.error?' · '+r.error:'')));return n}));}
+// 同步状态及历史，并更新在线提示。
+$('#quota').oninput=()=>$('#quota').dataset.editing='true';
+$('#quota').onsubmit=async e=>{
+ e.preventDefault();const form=e.currentTarget,limits=Object.fromEntries([...form.querySelectorAll('input')].map(i=>[i.name,Number(i.value)]));
+ try{await api('control/limits',{method:'POST',body:JSON.stringify(limits)});delete form.dataset.editing;$('#quotaMsg').textContent='已保存，从下一次模型调用生效';await refresh()}catch(e){$('#quotaMsg').textContent='保存失败 · '+e.message}
+};
+$('#toggleWake').onclick=async e=>{
+ const btn=e.currentTarget,enabled=btn.dataset.enabled!=='true';btn.disabled=true;
+ try{await api('control/scheduler',{method:'POST',body:JSON.stringify({enabled})});$('#wakeMsg').textContent=enabled?'已恢复，到期计划将在下一次检查时触发':'已暂停，待触发计划保留';await refresh()}catch(e){$('#wakeMsg').textContent='操作失败 · '+e.message}finally{btn.disabled=false}
+};
+async function loadLogs(){const source=$('#logSource').value;
+ try{const log=await api('control/logs?source='+source).then(r=>r.json());if(source!==$('#logSource').value)return;
+ $('#logInfo').textContent=log.available?log.source+' · '+log.size+' 字节 · '+new Date(log.modified).toLocaleString():log.source+' 尚未生成';
+ $('#logLines').textContent=log.lines.join('\n')||'暂无日志行';$('#logLines').scrollTop=$('#logLines').scrollHeight;
+ }catch(e){$('#logInfo').textContent='读取失败 · '+e.message}}
+$('#logs').ontoggle=()=>{if($('#logs').open)loadLogs()};$('#reloadLog').onclick=loadLogs;$('#logSource').onchange=loadLogs;
+async function refresh(){try{
+ user=await api('me').then(r=>r.json());$('#login').hidden=true;$('main').hidden=false;
+ $('#toStatus').hidden=user.level>3;$('#settings').hidden=user.level!==0;$('.controls').hidden=user.level>1;for(const id of ['#quota','#accountQuota','#toggleWake','#logs','#options'])$(id).hidden=user.level>1;
+ if(user.level>3)$('main').classList.remove('monitor');
+ render(await api('history').then(r=>r.json()));connected=true;
+ $('#connection').textContent=user.name+' · 权限 '+user.level;
+ if(user.level<=3 && $('main').classList.contains('monitor'))panel(await api('status').then(r=>r.json()));
+ }catch(e){connected=false;if(e.message==='401'){user=null;$('main').hidden=true;$('#login').hidden=false;$('#connection').textContent='等待登录'}else $('#connection').textContent='同步失败 · '+e.message}buttons()}
+$('#login').onsubmit=async e=>{e.preventDefault();try{await api('login',{method:'POST',body:JSON.stringify({name:$('#account').value,password:$('#password').value})});$('#password').value='';$('#loginError').textContent='';await refresh()}catch{$('#loginError').textContent='账号或密码错误'}};
+$('#logout').onclick=async()=>{await api('logout',{method:'POST'});location.reload()};
+let editableQuotas=[],bindings={},groupBindings={};
+function showDailyInput(){const active=$('#quotaMode').value==='limited';$('#dailyCalls').hidden=!active;$('#dailyCalls').disabled=!active}
+function showAccountQuota(){
+ const target=editableQuotas.find(x=>x.name===$('#quotaAccount').value),rule=target?.quota;
+ $('#quotaMode').value=rule?.dailyLimit==null?'default':rule.dailyLimit===-1?'unlimited':'limited';
+ $('#dailyCalls').value=rule?.dailyLimit>=0 && rule.dailyLimit!=null?rule.dailyLimit:'';
+ $('#shareMode').value=rule?.shared==null?'default':rule.shared?'yes':'no';
+ $('#accountQuota button').disabled=!target;showDailyInput();
+}
+$('#quotaAccount').onchange=showAccountQuota;$('#quotaMode').onchange=showDailyInput;
+$('#accountQuota').onsubmit=async e=>{
+ e.preventDefault();const name=$('#quotaAccount').value,mode=$('#quotaMode').value,share=$('#shareMode').value;
+ const change={name,dailyLimit:mode==='default'?null:mode==='unlimited'?-1:Number($('#dailyCalls').value),shared:share==='default'?null:share==='yes'};
+ try{await api('control/account-quotas',{method:'POST',body:JSON.stringify(change)});editableQuotas.find(a=>a.name===name).quota=change;$('#accountQuotaMsg').textContent='已保存 '+name+' 的额度'}catch(e){$('#accountQuotaMsg').textContent='保存失败 · '+e.message}
+};
+$('#bindingKind').onchange=$('#boundUser').onchange=()=>$('#boundQq').value=($('#bindingKind').value==='group'?groupBindings:bindings)[$('#boundUser').value]??'';
+$('#binding').onsubmit=async e=>{
+ e.preventDefault();const name=$('#boundUser').value,id=$('#boundQq').value.trim();
+ try{await api('settings/qq',{method:'POST',body:JSON.stringify({name,id,group:$('#bindingKind').value==='group'})});await grants();$('#bindMsg').textContent='已保存 '+name+' 的绑定'}catch(e){$('#bindMsg').textContent='保存失败，请检查号码是否有效或已绑定其他账号 · '+e.message}
+};
+const fieldNames={qq:'QQ 通道',scheduler:'定时提醒',initiative:'自主活动',chatFlow:'自然对话',qqMedia:'QQ 附件',web:'网页读取',documents:'文档解析',python:'Python 工具',startHour:'活动开始小时',endHour:'活动结束小时',webPort:'WebUI 端口'};
+async function grants(){if(!user||user.level>1)return;
+ const options=await api('control/options').then(r=>r.json());
+ editableQuotas=await api('control/account-quotas').then(r=>r.json());
+ const select=$('#quotaAccount'),selected=select.value;select.replaceChildren(...editableQuotas.map(a=>new Option(a.name+' · '+a.level+' 级',a.name)));
+ if(editableQuotas.some(a=>a.name===selected))select.value=selected;
+ showAccountQuota();
+ if(!editableQuotas.length)$('#accountQuotaMsg').textContent='没有可调整的下级账号';
+ else $('#accountQuotaMsg').textContent='';
+ if(user.level===0){const g=await api('settings').then(r=>r.json());bindings=g.qq;groupBindings=g.groups;
+ const bound=$('#boundUser'),previous=bound.value;bound.replaceChildren(...Object.keys(g.accounts).map(k=>new Option(k,k)));
+ if(Object.hasOwn(g.accounts,previous))bound.value=previous;bound.onchange();
+ $('#grants').replaceChildren(...Object.entries(g.accounts).map(([k,v])=>row(k,'权限 '+v+' · '+(bindings[k]?'QQ '+bindings[k]:'未绑定 QQ')+(groupBindings[k]?' · 群 '+groupBindings[k]:''))));}
+ $('#fields').replaceChildren(...Object.entries(options||{}).filter(([k])=>k!=='scheduler').map(([k,v])=>{let label=el('label',fieldNames[k]),input=el('input');label.className='row';input.name=k;input.type=typeof v==='boolean'?'checkbox':'number';input.checked=v===true;input.value=v;label.append(input);return label}))}
+$('#options').onsubmit=async e=>{e.preventDefault();let options=Object.fromEntries([...$('#fields').querySelectorAll('input')].map(i=>[i.name,i.type==='checkbox'?i.checked:Number(i.value)]));try{await api('control/options',{method:'POST',body:JSON.stringify(options)});$('#optionsMsg').textContent='启动设置已保存，重启后生效'}catch(e){$('#optionsMsg').textContent='设置无效 · '+e.message}};
+$('#grant').onsubmit=async e=>{e.preventDefault();const id=$('#identity').value,level=Number($('#level').value);try{await api('settings/account',{method:'POST',body:JSON.stringify({name:id,level,password:$('#secret').value})});$('#secret').value='';$('#saved').textContent='已保存';await grants()}catch(e){$('#saved').textContent='保存账号失败：'+e.message}};
+// 在上一次刷新结束后安排下一次轮询。
+async function poll(){await refresh();setTimeout(poll,3000)}poll();
+// 提交当前草稿，失败重试时复用消息编号。
+form.onsubmit=async e=>{e.preventDefault();if(!connected||sending||attachmentError||(!input.value.trim()&&!files.length))return;
+ if(!pending||pending.text!==input.value)pending={id:crypto.randomUUID(),text:input.value};
+ sending=true;buttons();images();try{const body={...pending,attachmentCount:files.length,images:[],files:[]};for(const f of files){const group=['image/png','image/jpeg','image/webp','image/gif'].includes(f.file.type)?body.images:body.files;group.push(await part(f.file))}const receipt=await (await api('messages',{method:'POST',body:JSON.stringify(body)},30000)).json();
+ const sizes=[...body.images,...body.files].map(f=>f.size);if(receipt.id!==pending.id||receipt.count!==files.length||JSON.stringify(receipt.sizes)!==JSON.stringify(sizes))throw Error('附件回执不匹配');
+ input.value='';files=[];pending=null;$('#hint').textContent='已入队';await refresh()}
+ catch(e){$('#hint').textContent=e.message==='400'||e.message==='413'?'请检查图片格式、大小和文字长度':e.message==='401'?'请重新登录，草稿已保留':'未收到回执，可以重试同一条消息'}
+ finally{sending=false;buttons();images();input.focus()}};
+input.onkeydown=e=>{if(!e.shiftKey&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();form.requestSubmit()}};
+// 确认后向宿主请求重启，并显示处理结果。
+async function restart(which){const host=which==='host';if(!confirm(host?'等当前回合完成后重启 FishAgent 宿主？已入队消息会保留，重启后请从托盘重新打开 WebUI。':'重启 DSH 内核并恢复澪的原会话？正在处理消息时会提示稍后重试。'))return;
+ controlling=true;buttons();const msg=$('#controlMsg');msg.textContent='正在请求重启…';
+ try{await api('restart/'+which,{method:'POST'},100000);msg.textContent=host?'已请求重启。完成后从托盘重新打开 WebUI。':'DSH 已恢复会话';}
+ catch(e){msg.textContent=e.message==='409'?'已有操作在进行，请稍后重试':'未取得成功回执，请查看宿主和内核状态'}finally{controlling=false;buttons();await refresh()}}
+$('#host').onclick=()=>restart('host');$('#kernel').onclick=()=>restart('kernel');function navigate(panel){$('main').classList.toggle('monitor',panel);$('#toChat').setAttribute('aria-current',!panel);$('#toStatus').setAttribute('aria-current',panel);if(panel){refresh();grants().catch(e=>$('#saved').textContent=e.message)}}
+$('#toChat').onclick=()=>navigate(false);$('#toStatus').onclick=()=>navigate(true);
+</script></html>

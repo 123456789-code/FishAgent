@@ -1,0 +1,16 @@
+bin/
+obj/
+runtime/
+fish.local.json
+.vs/
+/backups/
+/app/
+*.user
+*.suo
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem

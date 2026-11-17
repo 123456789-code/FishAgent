@@ -1,0 +1,39 @@
+{
+  "DshExecutable": "C:\\Program Files\\DeepSeek Harness\\DeepSeek Harness.exe",
+  "DshArguments": [
+    "--expose-internals",
+    "C:\\Program Files\\DeepSeek Harness\\resources\\app.asar\\dsh\\node_modules\\@deepseek-ai\\dsh-desktop-host\\lib\\cli.js"
+  ],
+  "ElectronLauncher": true,
+  "FilesystemNode": "C:\\Program Files\\nodejs\\node.exe",
+  "FilesystemServer": "C:\\Users\\YOUR_WINDOWS_USER\\AppData\\Roaming\\npm\\node_modules\\@modelcontextprotocol\\server-filesystem\\dist\\index.js",
+  "TerritoryRoot": "D:\\Fish",
+  "StateDirectory": "runtime",
+  "NapCatEndpoint": "ws://127.0.0.1:3001",
+  "NapCatConfig": "C:\\ExampleData\\NapCatQQ Desktop\\components\\NapCatQQ\\config\\onebot11_YOUR_BOT_QQ.json",
+  "OwnerId": "YOUR_OWNER_QQ",
+  "BotId": "YOUR_BOT_QQ",
+  "ImageCacheRoots": [
+    "C:\\ExampleData\\QQ\\Tencent Files\\YOUR_OWNER_QQ\\nt_qq\\nt_data\\Pic",
+    "C:\\ExampleData\\QQ\\Tencent Files\\YOUR_BOT_QQ\\nt_qq\\nt_data\\Pic"
+  ],
+  "ComponentAssemblies": [],
+  "McpServers": [],
+  "QqAttachmentRoots": [
+    "C:\\ExampleData\\QQ\\Tencent Files\\YOUR_BOT_QQ",
+    "C:\\ExampleData\\QQ\\Tencent Files\\NapCat\\temp",
+    "C:\\ExampleData\\NapCatQQ Desktop\\tmp"
+  ],
+  "Plugins": {
+    "Documents": true,
+    "Python": true,
+    "Web": true,
+    "Scheduler": true,
+    "QqMedia": true,
+    "Interpreter": "C:\\Python\\python.exe",
+    "ChatFlow": true,
+    "EndHour": 22,
+    "StartHour": 10,
+    "Initiative": true
+  }
+}
